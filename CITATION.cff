@@ -5,10 +5,10 @@ title: "Proof-Carrying Agent Work: Evidence-Gated Execution and Spec-Bound Behav
 authors:
   - family-names: Kahri
     given-names: Ayhem
-version: "1.1"
+version: "1.2"
 date-released: 2026-12-01
-doi: 10.5281/zenodo.24722932
-url: "https://zenodo.org/records/24722932"
+doi: 10.5281/zenodo.24721210
+url: "https://zenodo.org/records/24721210"
 license: CC-BY-4.0
 keywords:
   - AI agents

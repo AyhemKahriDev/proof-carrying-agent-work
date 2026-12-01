@@ -2,14 +2,14 @@
 title: "Proof-Carrying Agent Work"
 subtitle: "Evidence-Gated Execution and Spec-Bound Behaviour Proofs — a technical disclosure of the KOAN runtime and the Agent Foundry compiler"
 author: "Ayhem Kahri"
-date: "1 December 2026 · version 1.1"
+date: "1 December 2026 · version 1.2"
 lang: en-GB
 ---
 
 ::: {.statusbox}
-**Document status.** Defensive publication. This document is published to place the described methods in the public domain as prior art, so that no third party can later claim them. It is not a patent application and asserts no legal conclusion about patentability. It describes both systems in enough detail for a competent engineer to reproduce them.
+**Document status.** Public technical disclosure. This document places the described methods on the public record under a permanent DOI, with a dated and verifiable artifact, so that authorship and the state of the work are unambiguous and can be cited, inspected and built upon. It describes both systems in enough detail for a competent engineer to reproduce them.
 
-**Licence.** Creative Commons Attribution 4.0 International (CC BY 4.0). The described software is licensed separately: KOAN under AGPL-3.0-or-later; Agent Foundry under Apache-2.0.
+**Copyright and licence.** © 2026 Ayhem Kahri. Copyright remains with the author. The text is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). The described software is licensed separately: KOAN under AGPL-3.0-or-later; Agent Foundry under Apache-2.0.
 
 **Provenance.** The source trees, this document and the accompanying manifest are hashed and timestamped with OpenTimestamps; the manifest and the timestamp proof ship with the deposit. Repository commits are listed in Appendix A.
 :::
@@ -311,11 +311,11 @@ A proof skeleton:
 
 ## Appendix C. Disclosure statement
 
-This document is a public technical disclosure dated 1 December 2026, published under CC BY 4.0 to establish prior art. It may be cited as:
+This document is a public technical disclosure dated 1 December 2026, published under CC BY 4.0. It may be cited as:
 
-> A. Kahri, "Proof-Carrying Agent Work: Evidence-Gated Execution and Spec-Bound Behaviour Proofs," technical disclosure, v1.0, 1 December 2026.
+> A. Kahri, "Proof-Carrying Agent Work: Evidence-Gated Execution and Spec-Bound Behaviour Proofs," technical disclosure, v1.2, 1 December 2026.
 
-The author asserts authorship of the text and of the described implementations. No patent is sought by this document, and no statement here should be read as legal advice. The canonical version is the deposited bundle; its hash and timestamp are recorded in `MANIFEST.sha256` and the accompanying `.ots` proof.
+The author holds copyright in the text and in the described implementations. The canonical version is the deposited bundle; its hash and timestamp are recorded in `MANIFEST.sha256` and the accompanying `.ots` proof.
 
 ## References
 
