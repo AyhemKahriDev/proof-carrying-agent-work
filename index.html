@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof-Carrying Agent Work — technical disclosure</title>
+<meta name="description" content="Evidence-gated execution and spec-bound behaviour proofs: a technical disclosure of the KOAN runtime and the Agent Foundry compiler, published as prior art.">
+<style>
+  :root {
+    --ink: #141312;
+    --muted: #5c5a55;
+    --rule: #d8d4cb;
+    --paper: #f6f4ef;
+    --card: #efece4;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    line-height: 1.5;
+    font-kerning: normal;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 64px 28px 72px; }
+  .kicker {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 26px;
+  }
+  h1 {
+    font-size: clamp(38px, 6.4vw, 62px);
+    line-height: 1.02; letter-spacing: -0.02em; font-weight: 600;
+    margin: 0 0 18px;
+  }
+  .sub {
+    font-size: clamp(17px, 2.2vw, 21px); font-style: italic; color: #3a3833;
+    max-width: 36em; margin: 0 0 34px; line-height: 1.35;
+  }
+  .rule { height: 2px; background: var(--ink); margin: 0 0 14px; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 10px 28px;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 12px; color: var(--muted); margin: 0 0 42px;
+  }
+  .meta b { color: var(--ink); font-weight: 500; }
+  .abstract { font-size: 18px; line-height: 1.62; max-width: 40em; margin: 0 0 34px; }
+  .abstract strong { font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 54px; }
+  .btn {
+    display: inline-block; padding: 11px 18px; font-size: 14px;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    text-decoration: none; border: 1px solid var(--ink); color: var(--ink);
+    transition: background 120ms ease, color 120ms ease;
+  }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn.primary:hover { background: #000; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; margin: 0 0 46px; }
+  @media (max-width: 680px) { .cols { grid-template-columns: 1fr; gap: 26px; } }
+  h2 {
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-weight: 500; margin: 0 0 10px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cols p, .note p { font-size: 15.5px; line-height: 1.6; margin: 0 0 10px; }
+  .note { border-left: 3px solid var(--ink); padding: 4px 0 4px 16px; margin: 0 0 46px; }
+  .note p { font-size: 14.5px; color: #33312d; }
+  code {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 0.86em; background: var(--card); padding: 1px 4px;
+  }
+  pre {
+    background: var(--card); border: 1px solid var(--rule);
+    padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.6;
+    margin: 0 0 14px;
+  }
+  pre code { background: none; padding: 0; }
+  footer {
+    border-top: 1px solid var(--rule); margin-top: 54px; padding-top: 18px;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 11.5px; color: var(--muted); line-height: 1.7;
+  }
+  a { color: var(--ink); text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Technical disclosure · defensive publication · v1.0</p>
+  <h1>Proof-Carrying<br>Agent Work</h1>
+  <p class="sub">Evidence-gated execution and spec-bound behaviour proofs — a technical disclosure of the KOAN runtime and the Agent Foundry compiler.</p>
+  <div class="rule"></div>
+  <p class="meta"><span><b>Ayhem Kahri</b></span><span>1 December 2026</span><span>CC BY 4.0</span><span>13 pages</span></p>
+
+  <p class="abstract"><strong>An agent's completion message is a claim, not evidence.</strong> This paper describes two implemented systems that make agent work checkable by a third party who trusts neither the agent nor its vendor: a runtime where the model cannot report its own success, and a compiler that binds an agent's behaviour to bytes and seals the result in a proof that verifies offline.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="paper/paper.pdf">Read the paper · PDF</a>
+    <a class="btn" href="paper/paper.html">HTML</a>
+    <a class="btn" href="https://github.com/AyhemKahriDev/proof-carrying-agent-work">Source &amp; bundle</a>
+    <a class="btn" href="https://github.com/AyhemKahriDev/proof-carrying-agent-work/releases/tag/v1.0">Release v1.0</a>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>KOAN</h2>
+      <p>The model requests a command by argv. The runtime executes it without a shell or pipes inside a bubblewrap sandbox, records the literal command, raw exit status, repository diff hash, changed-file set and edit-relative freshness, and refuses completion unless the work is observable, an eval passes on the same agent-spec hash, the code-graph impact gate is fresh, and no approval is unresolved.</p>
+      <p>Every step is a BLAKE3 hash chain; code-intelligence context is bound in as hashed blobs; verification is offline and names the first altered event.</p>
+    </div>
+    <div>
+      <h2>Agent Foundry</h2>
+      <p>A spec hash, every compiled artifact hash, the probe-set hash and the judge's identity and sampling policy are sealed with Ed25519 into a portable proof that verifies offline and gates promotion. Bundles carry their evidence.</p>
+      <p>Ablation deletes one spec unit at a time, re-runs probes, and reports paired per-probe deltas with a seeded cluster-bootstrap interval and a token report — so a behaviour claim names the line that carries it.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><strong>What is not claimed.</strong> Hash chains, digital signatures, offline verification, sandboxing, eval-gated CI, LLM-as-judge and ablation all have prior art, cited in the paper. The disclosure is their specific binding into one verifiable unit (constructs C1–C7) and the procedures that make “done” and “this agent behaves like that” checkable without trust.</p>
+  </div>
+
+  <h2>Verify</h2>
+  <pre><code>sha256sum -c MANIFEST.sha256      # from a clean extraction of the bundle
+ots info bundle.tar.gz.ots        # OpenTimestamps attestations</code></pre>
+  <p class="meta"><span>bundle <b>cfac57a1…fde11a9fe0774e</b></span><span>KOAN <b>b104f01</b></span><span>Foundry <b>7c7a57b</b></span></p>
+
+  <footer>
+    Paper © 2026 Ayhem Kahri, CC BY 4.0 · KOAN AGPL-3.0-or-later · Agent Foundry Apache-2.0<br>
+    Published as prior art. A timestamped private file is not prior art; this page, the repository and the release are.
+  </footer>
+</div>
+</body>
+</html>
