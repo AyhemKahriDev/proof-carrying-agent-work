@@ -3,6 +3,7 @@
 | Venue | Identifier | Date | Status |
 |---|---|---|---|
 | Zenodo (DOI) | `10.5281/zenodo.24728122` (v1.3) · concept `24721210`; v1.2 `24727381`; v1.1 `24722932`; v1.0 `24721211` | 2026-12-01 | **published** |
+| Preprints.org | Preprints ID `247668` | 2026-12-01 | **submitted — pending screening** |
 | GitHub repository | `AyhemKahriDev/proof-carrying-agent-work` | 2026-12-01 | public |
 | GitHub Pages | `https://ayhemkahridev.github.io/proof-carrying-agent-work/` | 2026-12-01 | live |
 | Release v1.3 | `https://github.com/AyhemKahriDev/proof-carrying-agent-work/releases/tag/v1.3` | 2026-12-01 | bundle + `.ots` (v1.2 superseded) |
