@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you cite this work, use the metadata below."
+type: report
+title: "Proof-Carrying Agent Work: Evidence-Gated Execution and Spec-Bound Behaviour Proofs"
+authors:
+  - family-names: Kahri
+    given-names: Ayhem
+version: "1.0"
+date-released: 2026-12-01
+license: CC-BY-4.0
+keywords:
+  - AI agents
+  - agent runtime
+  - provenance
+  - hash chain
+  - Ed25519
+  - evaluation
+  - ablation
+  - defensive publication
+abstract: >-
+  A technical disclosure of two implemented systems for checkable AI-agent work: the KOAN
+  runtime, in which the model cannot report its own success and completion is gated on
+  runtime-executed evidence, a same-spec eval, a fresh code-graph impact report and durable
+  approvals, all bound into a BLAKE3 hash chain; and Agent Foundry, which binds an agent's
+  specification and every compiled artifact to a probe set and judge identity under an Ed25519
+  proof that verifies offline, with ablation attribution over specification units.

@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "title": "Proof-Carrying Agent Work: Evidence-Gated Execution and Spec-Bound Behaviour Proofs",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "publication_date": "2026-12-01",
+    "version": "1.0",
+    "language": "eng",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "creators": [
+      {
+        "name": "Kahri, Ayhem"
+      }
+    ],
+    "keywords": [
+      "AI agents",
+      "agent runtime",
+      "provenance",
+      "reproducibility",
+      "hash chain",
+      "Ed25519",
+      "evaluation",
+      "ablation",
+      "defensive publication",
+      "prior art"
+    ],
+    "description": "<p><strong>Defensive publication.</strong> This technical note discloses, in reproducible detail, the methods implemented by the KOAN agent runtime and the Agent Foundry specification compiler, and is published to establish prior art so that no third party can later claim them.</p><p>KOAN makes the runtime, not the model, the author of the evidence: the model requests a command, the runtime executes it without a shell or pipes inside a kernel-enforced sandbox, records the literal argv, raw exit status, repository diff hash and changed-file set, and refuses completion unless the work is observable, fresh, backed by an eval on the same agent-spec hash, and consistent with a fresh code-graph impact gate. Every step is appended to a BLAKE3 hash chain; code-intelligence context is bound into the chain as hashed blobs; verification is offline and reports the first altered event.</p><p>Agent Foundry binds an agent's behaviour to bytes: a spec content hash, the hash of every compiled target, the probe-set hash and the judge's identity and sampling policy are sealed with Ed25519 into a portable proof that verifies offline and gates promotion. Its ablation procedure deletes one spec unit at a time, re-runs probes, and reports paired per-probe deltas with a seeded cluster-bootstrap interval and a token report, so a behaviour claim names the line that carries it.</p><p>The deposit contains the paper (Markdown, HTML, PDF), the exact source trees at named commits, a SHA-256 manifest and an OpenTimestamps proof. Hash chains, signatures, sandboxing, evaluation and ablation are prior art and are not claimed as such; the disclosure is their specific binding into one verifiable unit (constructs C1–C7 in the paper).</p><p>Licence: paper CC BY 4.0; KOAN AGPL-3.0-or-later; Agent Foundry Apache-2.0.</p>",
+    "notes": "Defensive publication, 1 December 2026. Paper CC BY 4.0. Source commits: KOAN b104f013df0c1073197626ac687917caaaf52907; Agent Foundry 7c7a57bc7f549de6929ddfd12e1903425d2e3ec6. Verify the bundle with MANIFEST.sha256; the OpenTimestamps proof anchors the bundle hash in Bitcoin."
+  }
+}

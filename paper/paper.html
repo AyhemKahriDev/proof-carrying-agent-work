@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Ayhem Kahri" />
+  <title>Proof-Carrying Agent Work</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Proof-Carrying Agent Work</h1>
+<p class="subtitle">Evidence-Gated Execution and Spec-Bound Behaviour
+Proofs — a technical disclosure of the KOAN runtime and the Agent
+Foundry compiler</p>
+<p class="author">Ayhem Kahri</p>
+<p class="date">1 December 2026 · version 1.0</p>
+</header>
+<div class="statusbox">
+<p><strong>Document status.</strong> Defensive publication. This
+document is published to place the described methods in the public
+domain as prior art, so that no third party can later claim them. It is
+not a patent application and asserts no legal conclusion about
+patentability. It describes both systems in enough detail for a
+competent engineer to reproduce them.</p>
+<p><strong>Licence.</strong> Creative Commons Attribution 4.0
+International (CC BY 4.0). The described software is licensed
+separately: KOAN under AGPL-3.0-or-later; Agent Foundry under
+Apache-2.0.</p>
+<p><strong>Provenance.</strong> The source trees, this document and the
+accompanying manifest are hashed and timestamped with OpenTimestamps;
+the manifest and the timestamp proof ship with the deposit. Repository
+commits are listed in Appendix A.</p>
+</div>
+<h2 id="abstract">Abstract</h2>
+<p>An agent’s completion message is a claim, not evidence. The same is
+true of its logs, its dashboard and a benchmark score from last month.
+We describe two systems that make agent work checkable by a third party
+who trusts neither the agent nor its vendor. <strong>KOAN</strong> is a
+local-first runtime in which the agent cannot report its own success:
+the model emits a <code>finish</code> request carrying a command, the
+runtime executes that command inside an OS-level sandbox, records the
+literal argv, the raw exit status, the repository diff hash and the
+changed-file set, and refuses completion unless the command is unpiped,
+the work is observable, the test run postdates the last edit, an eval
+suite passes on the same agent-spec hash, and a code-graph impact gate
+is fresh. Every step is appended to a BLAKE3 hash chain; context
+retrieved from a replaceable code-intelligence backend is stored as
+blobs whose hashes are bound into the chain; verification is offline and
+names the first altered event. <strong>Agent Foundry</strong> is a
+compiler and proof system for agent behaviour: it normalises an agent
+specification to one content hash, compiles it to several runtime
+targets while naming what each target cannot express, seals a proof
+bundle that binds spec hash, every artifact hash, the probe set, the
+judge identity and sampling policy, and the run summary under an Ed25519
+signature, and verifies that bundle offline. It adds <em>ablation
+attribution</em>: each spec unit is deleted in isolation, probes are
+re-run, and paired per-probe deltas are summarised with a seeded
+cluster-bootstrap interval, so a behaviour claim names the line that
+carries it. Neither hash chains, signatures, sandboxes, evaluation nor
+ablation are new. The disclosure is their specific binding into one
+verifiable unit, and the procedures that make “done” and “this agent
+behaves like that” checkable without trust.</p>
+<h2 id="introduction">1. Introduction</h2>
+<p>Agents now attempt real work: they edit repositories, run tests, call
+tools and report back. The remaining bottleneck is not capability but
+credibility. A completion message can be wrong, guessed, or about a
+different task. Logs can be edited, truncated, or never written; a
+vendor’s dashboard is the vendor’s story. Public benchmarks do not prove
+that <em>this</em> run on <em>this</em> task did the job, and an eval
+from last week’s prompt measures a different agent. The practical result
+is that the operator re-checks everything, which erases most of the
+value of delegation.</p>
+<p>This document discloses two working systems built around one thesis:
+<strong>trust is a property of the record, not a feeling about the
+model</strong>. If the record is tamper-evident, replayable offline and
+causally tied to the work, then “done” becomes checkable by anyone,
+later, without trusting the agent, the provider, or the machine that
+produced it.</p>
+<p>The contributions disclosed here are:</p>
+<ul>
+<li><strong>C1 — Runtime-executed evidence.</strong> A completion
+protocol in which the model requests a command by argv, the runtime
+executes it without a shell and without pipes inside a kernel-enforced
+sandbox, and the verdict is computed from the raw exit status, an
+observable workspace diff and the freshness of the run relative to the
+last edit.</li>
+<li><strong>C2 — Multi-gate completion.</strong> Completion requires,
+conjunctively: evidence (C1), a passing eval for the same agent-spec
+hash, a fresh code-graph impact gate below a risk threshold, and no
+unresolved approval. Any unavailable, stale or unreadable input produces
+a <em>gap</em>, a first-class negative record, never a pass.</li>
+<li><strong>C3 — Context as evidence.</strong> Every code-intelligence
+query that informed the model is recorded as a trace event carrying the
+query tool, argument hash, result hash, graph revision, freshness and
+the hash of a stored response blob; verification recomputes the blob
+hash, so a run whose context was altered fails.</li>
+<li><strong>C4 — Durable approval objects.</strong> Approval requests
+are files with an id, exact command, reason, touched paths and a
+deadline; any surface may decide once; the decision and decider enter
+the chain; expiry denies.</li>
+<li><strong>C5 — Spec-bound proof bundles.</strong> A single JSON
+document binds the agent-spec hash, the hash of every compiled artifact,
+the probe-set hash, the judge’s prompt hash, model, temperature and
+sampling policy, the harness version and the run summary, then signs the
+canonical form with Ed25519. Promotion refuses a proof that does not
+verify, does not match the spec being promoted, did not pass, or came
+from a stub provider.</li>
+<li><strong>C6 — Ablation attribution.</strong> A procedure that deletes
+one spec unit at a time (section, sentence or line), re-runs the probe
+suite, computes paired per-probe deltas, and reports a seeded
+cluster-bootstrap 95% interval per unit, classifying it as load-bearing,
+inert, helpful-to-remove or inconclusive; a pruning step writes a copy
+and refuses to delete required sections.</li>
+<li><strong>C7 — Measured compilation.</strong> A procedure that
+extracts the effective prompt each target runtime would actually see,
+runs the same probes against each, and reports both behavioural
+divergence and a named list of fields the target cannot express.</li>
+</ul>
+<p>Section 7 states precisely what is <em>not</em> claimed. The hash
+chain, offline verification, signatures, sandboxing, eval-gated CI,
+LLM-as-judge and ablation all have prior art; the disclosure is the
+binding and the procedures above.</p>
+<h2 id="requirements">2. Requirements</h2>
+<p>The design is derived from seven requirements, each tied to an
+observed failure mode.</p>
+<p><strong>R1 — The runtime, not the model, produces the
+evidence.</strong> Models narrate success; the narration is the thing
+under suspicion. Only the process that owns the sandbox can attest to
+what ran.</p>
+<p><strong>R2 — Evidence must be observable and fresh.</strong>
+<code>exit 0</code> is necessary but not sufficient: a pipe can mask a
+failure, and an empty run can exit 0. Evidence must include the literal
+command, the raw exit status, a diff hash, a changed-file set, and a
+test run that postdates the last edit.</p>
+<p><strong>R3 — The record must be tamper-evident and verifiable
+offline.</strong> A record that can be edited after the fact proves
+nothing, and a verifier that trusts the vendor only moves the trust
+problem. Verification must require neither network nor account.</p>
+<p><strong>R4 — Evaluation must bind to the same agent version.</strong>
+Evidence shows a command ran, not that the agent is still good. An eval
+is meaningful only against the exact spec hash that produced the
+artifact.</p>
+<p><strong>R5 — Approvals must be durable objects.</strong> An ephemeral
+terminal <code>y/n</code> cannot be audited, delegated or defended, and
+a timeout that allows turns a gate into a suggestion.</p>
+<p><strong>R6 — Behaviour claims must be attributable.</strong> “The
+score moved” is not knowledge. A claim about behaviour should name the
+specification unit that causes it, measured by removal rather than
+correlation.</p>
+<p><strong>R7 — Compilation must be honest.</strong> When a target
+format cannot express a policy, the artifact must say so; silent loss is
+worse than a visible gap.</p>
+<h2 id="koan-evidence-gated-execution">3. KOAN: evidence-gated
+execution</h2>
+<p>KOAN is a Rust workspace with a local ledger surface. Its implemented
+objects are: an append-only trace, an evidence runner, a sandbox
+wrapper, an approval store, an eval gate, a code-intelligence
+abstraction (<code>Brain</code>) with provenance recording, and an
+impact gate. The runtime is local-first: runs, keys, traces and data
+stay on the machine, and no account or telemetry is required.</p>
+<h3 id="trace-format">3.1 Trace format</h3>
+<p>A run directory contains <code>trace.jsonl</code>, one JSON object
+per line, and a <code>context/</code> directory for blobs. An event has
+six fields:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>field</th>
+<th>type</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seq</code></td>
+<td>integer</td>
+<td>zero-based position in the chain</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>string</td>
+<td>RFC 3339 timestamp, UTC</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>string</td>
+<td>event type, e.g. <code>run.started</code>, <code>tool.call</code>,
+<code>context.query</code>, <code>run.finished</code></td>
+</tr>
+<tr>
+<td><code>payload</code></td>
+<td>object</td>
+<td>event-specific body</td>
+</tr>
+<tr>
+<td><code>prev</code></td>
+<td>string</td>
+<td>hash of the previous event, or 64 zeroes for the genesis event</td>
+</tr>
+<tr>
+<td><code>hash</code></td>
+<td>string</td>
+<td>BLAKE3 over the canonical JSON of
+<code>{seq, at, kind, payload, prev}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Canonical JSON is serialised with object keys sorted and no
+insignificant whitespace, so a hash depends on content rather than
+insertion order or formatting. The hash is computed without the
+<code>hash</code> field itself; <code>prev</code> links each event to
+its predecessor.</p>
+<p>Append is the only write. The runtime opens the file in append mode,
+writes one line, and calls <code>fsync</code> before returning, so a
+crash cannot silently reorder events. Verification is a single pass:</p>
+<ol type="1">
+<li>Start with <code>prev = 0^64</code> and
+<code>expected = 0</code>.</li>
+<li>For each event in file order: require <code>seq == expected</code>;
+require <code>prev</code> equals the running hash; recompute
+<code>hash</code> over the five fields and compare.</li>
+<li>Stop at the first failure and report its kind and sequence number: a
+sequence gap, a broken link, or a hash mismatch (an edited event).</li>
+<li>Return the number of verified events.</li>
+</ol>
+<p>Because the chain is per-run rather than global, verification needs
+no service, no Merkle log and no network. A run directory is
+self-contained: <code>trace.jsonl</code> plus its blobs is the unit of
+truth. This is a chain, not a transparency log; Section 5 states the
+difference and its consequences.</p>
+<h3 id="context-provenance">3.2 Context provenance</h3>
+<p>Code intelligence is queried through a <code>Brain</code> interface
+with five query kinds: explore context, search symbols, relations
+(callers/callees), call chains and change impact. Every answer carries
+the tool name, the exact arguments, the result, an argument hash, a
+result hash, a graph revision and a freshness label.</p>
+<p>For each query the runtime writes <code>context/NNNN.json</code>
+containing <code>{tool, args, result}</code> and appends a
+<code>context.query</code> event with
+<code>{tool, args_hash, result_hash, blob, blob_hash, graph_revision, freshness}</code>.
+The blob hash is BLAKE3 over the exact bytes written. Run verification
+walks the chain a second time: for every <code>context.query</code>
+event it reads the referenced blob, recomputes its hash and compares.
+Editing a context blob therefore fails verification at that blob, even
+though the trace itself is untouched. The consequence is that a verdict
+about code is checkable against the exact context the model was shown,
+not a reconstruction.</p>
+<p>The interface is deliberately narrow: no vendor type, tool name or
+schema enters the core, the trace or the surface. A different backend
+changes the adapter, not the record. A test asserts that a fake brain
+and the real brain produce the same event kinds, with only the tool and
+revision payload values differing.</p>
+<h3 id="evidence">3.3 Evidence</h3>
+<p>Before a tool command runs, the runtime snapshots the workspace:</p>
+<ul>
+<li><code>head</code>: <code>git rev-parse HEAD</code>;</li>
+<li><code>diff_hash</code>: BLAKE3 over the bytes of
+<code>git diff HEAD</code> followed by the contents of every untracked,
+non-ignored file;</li>
+<li><code>files</code>: the sorted, de-duplicated set of changed and
+untracked paths.</li>
+</ul>
+<p>Runtime bookkeeping directories (<code>runs/</code>,
+<code>target/</code>, <code>.gortex/</code>, <code>.serena/</code>,
+<code>.koan-tmp/</code>) are excluded so that the record cannot change
+the measurement.</p>
+<p>The model finishes a task by calling
+<code>finish { argv, claim }</code>. The runtime, not the model, then
+executes <code>argv</code>. Three forms are refused before execution: an
+empty argv, a shell interpreter as <code>argv[0]</code>
+(<code>sh</code>, <code>bash</code>, <code>zsh</code>,
+<code>fish</code>, <code>dash</code>, <code>ksh</code>), and any
+argument containing <code>|</code>. The refusal is itself recorded.
+Refusing the shell removes the pipe-masking failure at its root: there
+is no pipe through which a failing test can exit 0.</p>
+<p>Execution is wrapped by <code>bubblewrap</code>: the host filesystem
+is mounted read-only at <code>/</code>, the workspace is mounted
+read-write at its own path, <code>/dev</code> and <code>/proc</code> are
+provided, all namespaces are unshared, the process dies with its parent,
+and the working directory is the workspace. In offline mode the network
+namespace is removed as well. If <code>bubblewrap</code> is absent the
+runtime fails closed rather than running unconfined. Scratch space is a
+workspace-local directory exposed through <code>TMPDIR</code>,
+<code>TMP</code> and <code>TEMP</code>, so a workspace under
+<code>/tmp</code> is not shadowed by a mount.</p>
+<p>The recorded <code>CommandRun</code> contains: the literal argv; the
+raw exit code; stdout and stderr with their hashes; start and finish
+timestamps; the before and after snapshots; whether the diff hash
+changed; and the timestamp of the last edit. The verdict is computed by
+rule, in this order:</p>
+<ol type="1">
+<li>no command → gap;</li>
+<li>shell interpreter → gap;</li>
+<li>any argument containing a pipe → gap;</li>
+<li>non-zero exit → gap (named by exit code);</li>
+<li>no change in diff hash → <code>no-observable-change</code> gap;</li>
+<li>no recorded edit → gap;</li>
+<li>the command finished before the last edit → gap (stale
+evidence).</li>
+</ol>
+<p>A pass therefore requires a real, unpiped command that exited 0,
+changed observable state, and ran after the last edit to the files it
+covers. The model cannot supply any of these values; it supplies only
+the command and its claim.</p>
+<h3 id="the-eval-gate">3.4 The eval gate</h3>
+<p>Evidence alone is not enough. Growth is gated by an eval suite scored
+deterministically against the <em>same agent spec</em>: a hash over the
+model, prompt, tool set and configuration. The gate opens only when
+evidence exists and an eval for that exact spec hash passes. An eval run
+against a previous spec is stale and keeps the gate shut, because it
+measures a different agent. The verdict object distinguishes pass, warn
+and fail, and the ledger counts a verified session once.</p>
+<h3 id="approvals">3.5 Approvals</h3>
+<p>An approval is a JSON object with <code>id</code>,
+<code>run_id</code>, <code>command</code>, <code>reason</code>,
+<code>touches</code>, <code>created_at</code>, <code>deadline_at</code>
+and an optional <code>decision {approved, by, at, reason}</code>.
+Requests are created with a TTL. Any surface or process may decide a
+request, but only once: a second decision is an error. The decision is
+appended to the chain with the decider’s identity.
+<code>resolve_expired</code> denies an undecided request whose deadline
+has passed, recording <code>by: "timeout"</code> and the reason. The
+gate therefore fails closed in both directions: no decision is not
+consent, and an expired request is a denial.</p>
+<h3 id="the-impact-gate">3.6 The impact gate</h3>
+<p>Before a pass is recorded, the runtime asks the code graph for the
+blast radius of the changed files (at most ten per check). The report is
+parsed for a risk class (<code>LOW</code>, <code>MEDIUM</code>,
+<code>HIGH</code>, <code>CRITICAL</code>), direct and total affected
+counts, and completeness flags (<code>complete</code>,
+<code>truncated</code>, <code>lower_bound</code>). The freshness label
+returned with the answer becomes a stale flag.</p>
+<p>The gate is fail-closed: a stale graph is a gap; an unreadable report
+is a gap; <code>HIGH</code> is a gap; <code>CRITICAL</code> is a gap.
+<code>MEDIUM</code> passes but is marked incomplete. The gate is
+deliberately conservative for its first ten runs — warn mode — so that
+the parser can be observed against real reports before it is allowed to
+block work. Enforcement follows.</p>
+<h3 id="ledger-semantics">3.7 Ledger semantics</h3>
+<p>The ledger is the home surface: every run has a face — prompt, steps,
+evidence, verdict, cost, spec and chain status. A verified run is a
+<em>ring</em>; an unverified run is a <em>gap</em> with a reason,
+displayed in the same list. A fresh install shows zero rings and no demo
+data. The asymmetry is the point: a system that displays only successes
+is a marketing surface, and the absence of proof is the most important
+thing to see.</p>
+<h2 id="agent-foundry-spec-bound-behaviour-proofs">4. Agent Foundry:
+spec-bound behaviour proofs</h2>
+<p>Agent Foundry is a dependency-free Node.js application and CLI. It
+authors or imports a versioned agent specification, compiles it to
+several runtime formats, evaluates behaviour with probes, attributes
+behaviour to spec units by ablation, and seals the result as a portable
+proof.</p>
+<h3 id="specification-and-hash">4.1 Specification and hash</h3>
+<p>A spec has a manifest (<code>name</code>, <code>title</code>,
+<code>version</code>), soul sections (<code>identity</code>,
+<code>voice</code>, <code>boundaries</code>, <code>backstory</code>,
+plus named extras), behaviour declarations (tools), a brain and memory
+policy, and an eval block containing probes with ids, kinds and weights.
+Loading normalises the spec and computes a content hash over the
+canonical form; that <code>specHash</code> is stamped into every
+compiled artifact, and every render is deterministic — no timestamps, no
+environment-dependent fields.</p>
+<h3 id="compilation-and-honest-loss">4.2 Compilation and honest
+loss</h3>
+<p>The compiler emits multiple targets from one spec: a Hermes preset, a
+Letta <code>.af</code>, a character card v2, a plain system prompt,
+<code>AGENTS.md</code> and <code>SKILL.md</code>. Each target has
+different expressive power. Rather than pretending otherwise, each
+render returns notes naming what it could not express (for example,
+tools declared but not enforced, empty memory blocks, or a boundary
+policy that survives only as post-history instructions). The notes
+participate in the artifact hash, so a change in what was lost changes
+the proof.</p>
+<h3 id="proof-bundles">4.3 Proof bundles</h3>
+<p>A proof is one JSON document. Its fields are:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>field</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>format</code>, <code>formatVersion</code></td>
+<td><code>foundry-proof</code>, <code>1</code></td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>name, title, version</td>
+</tr>
+<tr>
+<td><code>specHash</code></td>
+<td>content hash of the normalised spec</td>
+</tr>
+<tr>
+<td><code>artifacts</code></td>
+<td>map from target name to SHA-256 over canonical
+<code>{files, notes}</code></td>
+</tr>
+<tr>
+<td><code>probes</code></td>
+<td>hash of the probe array and its count</td>
+</tr>
+<tr>
+<td><code>judge</code></td>
+<td>judge version, judge prompt hash, model, temperature, sampling
+policy</td>
+</tr>
+<tr>
+<td><code>harness</code></td>
+<td>version and commit of the producing harness</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>run id, run hash, timestamps, mode, verdict, repeats, model, judge
+model, scores and per-probe summaries</td>
+</tr>
+<tr>
+<td><code>createdAt</code></td>
+<td>ISO timestamp</td>
+</tr>
+<tr>
+<td><code>proofHash</code></td>
+<td>SHA-256 over the canonical unsigned body</td>
+</tr>
+<tr>
+<td><code>signature</code></td>
+<td><code>{alg: "ed25519", publicKey, value}</code>, or
+<code>null</code> for a hash-only proof</td>
+</tr>
+</tbody>
+</table>
+<p>Sealing computes the proof hash over the body without
+<code>proofHash</code> and <code>signature</code>, canonicalises the
+same body, signs it with Ed25519, and embeds the SPKI public key in
+DER/base64. The body includes the run’s own hash, so a summary cannot be
+re-used for a different run without detection.</p>
+<p>Verification is offline and reports each check separately. Without
+the spec it checks format, version, proof hash, that the judge prompt
+hash is a 64-hex digest, that the verdict is one of
+pass/fail/insufficient, that a run hash is present, and the signature.
+With the spec it additionally recomputes the spec hash, every artifact
+hash (reporting which targets differ), and the probe-set hash. A
+signature is optional by default and mandatory on request. The verifier
+is covered by a test that blocks network syscalls.</p>
+<p>Promotion is the gate: a revision may be promoted only by a proof
+that verifies against the spec, whose <code>specHash</code> matches the
+spec being promoted, whose run verdict is <code>pass</code>, and whose
+run mode is not <code>stub</code>. Bundles carry the proof and re-verify
+it on import, so evidence travels with the artifact.</p>
+<h3 id="ablation-attribution">4.4 Ablation attribution</h3>
+<p>Given a spec and a probe suite, attribution answers a narrower
+question than evaluation: <em>which words made the score move?</em></p>
+<ol type="1">
+<li>Enumerate removable units in document order — sections, or
+sentences, or non-empty lines.</li>
+<li>Run the probe suite on the unmodified spec to obtain a baseline per
+probe.</li>
+<li>For each unit: produce a copy of the spec with that unit removed,
+re-run the same probes, and compute the per-probe delta (ablated minus
+baseline), paired by probe id.</li>
+<li>Summarise the deltas with a cluster bootstrap: resample probes with
+replacement, weight each draw by the probe’s weight, average, and repeat
+2,000 times by default using a seeded PRNG; report the 2.5th and 97.5th
+percentiles as a 95% interval.</li>
+<li>Classify with a noise floor (default 0.10): <em>load-bearing</em>
+when the mean drop exceeds the floor and the interval lies below zero;
+<em>helpful-to-remove</em> when the mean gain exceeds the floor and the
+interval lies above zero; <em>inert</em> when the whole interval lies
+inside the floor; otherwise <em>inconclusive</em>.</li>
+<li>Estimate token weight as characters divided by four, and label it an
+estimate rather than a measurement.</li>
+<li>Refuse plans whose predicted number of model calls,
+<code>(1 + units) × probes × runs × 2</code>, exceeds a budget (default
+400), naming the ways to narrow the plan.</li>
+<li>Write a plan with a stable <code>planHash</code> bound to the spec
+hash. Applying the plan is a separate step: it removes only inert or
+helpful-to-remove units, refuses to touch the required
+<code>identity</code> and <code>voice</code> sections, writes a pruned
+copy, and never mutates the source.</li>
+</ol>
+<p>The output is a table a human can act on: each unit, its token
+weight, its delta, its interval and its verdict, plus totals for inert
+and load-bearing tokens. The classification is a decision rule, not a
+significance test; the interval is reported so the reader can see the
+noise.</p>
+<h3 id="target-equivalence">4.5 Target equivalence</h3>
+<p><code>matrix</code> extracts the effective system prompt each target
+runtime would actually receive, runs the same probes against each
+extracted prompt, and reports per-target overall and per-kind scores
+alongside a named list of fields the target dropped. This turns
+“compiler” from a claim into a measurement: a deliberately lossy card
+diverges on boundary probes and the report names the missing field.</p>
+<h3 id="memory-conformance">4.6 Memory conformance</h3>
+<p><code>BRAIN.yaml</code> declares working-memory budget, recall
+strategy and top-k, consolidation trigger, contradiction policy
+(<code>surface</code>, <code>prefer-newest</code>,
+<code>prefer-soul</code>, <code>ask</code>) and retention.
+<code>conform</code> runs scripted multi-turn scenarios against a
+reference store that implements the contract, with a fake clock, and
+checks recall, forgetting, contradiction handling, consolidation and
+retention. Flipping the contradiction policy makes the corresponding
+scenario fail with the conflicting pair printed. The compiled
+<code>.af</code> carries a read-only <code>memory_policy</code> block
+whose limits derive from the declared budget, so memory policy is no
+longer prose in a prompt.</p>
+<h3 id="ci-and-badge">4.7 CI and badge</h3>
+<p><code>ci</code> compares a run against a baseline proof, exits
+non-zero on a failing verdict or a regression beyond the noise floor,
+and emits JUnit and SARIF. <code>badge</code> renders green only when
+the verifier passes; a tampered, failing or stub proof renders red or
+grey and exits 1. The badge is therefore a view of the proof, not a
+claim beside it.</p>
+<h2 id="threat-model">5. Threat model</h2>
+<p>The adversary is an operator, a model, a compromised runtime, or a
+third party who can edit files after the fact. The properties below are
+the ones the implementation tests.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Adversary action</th>
+<th>Detection</th>
+<th>Residual risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edit an event in the trace</td>
+<td>hash mismatch at that <code>seq</code></td>
+<td>none within the chain; a rewritten whole chain requires re-signing
+or re-timestamping</td>
+</tr>
+<tr>
+<td>Delete an event</td>
+<td>sequence gap at the missing index</td>
+<td>none within the chain</td>
+</tr>
+<tr>
+<td>Edit a stored context blob</td>
+<td>blob hash mismatch at its event</td>
+<td>none within the run</td>
+</tr>
+<tr>
+<td>Report a test result without running it</td>
+<td>the runtime executes the argv; the model cannot write the
+record</td>
+<td>a dishonest runtime build is out of scope</td>
+</tr>
+<tr>
+<td>Pipe tests through <code>head</code>/<code>tail</code></td>
+<td>pipes and shells refused before execution</td>
+<td>a wrapper binary that itself pipes is not detected</td>
+</tr>
+<tr>
+<td>Claim success on an empty run</td>
+<td>diff hash unchanged → gap</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Run tests before the last edit</td>
+<td>finish-before-edit → gap</td>
+<td>clock manipulation by the host is out of scope</td>
+</tr>
+<tr>
+<td>Swap an artifact after the proof</td>
+<td>artifact hash mismatch, target named</td>
+<td>a signer who signs the swapped artifact is out of scope</td>
+</tr>
+<tr>
+<td>Replay an old proof for a new spec</td>
+<td>spec hash mismatch</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Promote from a stub run</td>
+<td>mode <code>stub</code> refused</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Let an approval expire</td>
+<td>expired request is denied by <code>timeout</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>Use a stale code graph</td>
+<td>freshness label → gap</td>
+<td>a backend that lies about freshness is out of scope</td>
+</tr>
+<tr>
+<td>Tamper with the badge</td>
+<td>badge recomputes verification; red/grey, exit 1</td>
+<td>a forged badge image is outside the protocol</td>
+</tr>
+</tbody>
+</table>
+<p>The limits are as important as the properties. A signature proves who
+sealed a claim, not that the claim is true. Hashes bind bytes, not
+meaning: a proof says “this spec, compiled to these bytes, scored this
+under this judge”, not “this agent is good”. The judge is a measurement
+instrument with its own drift, which is why its prompt hash, model,
+temperature and sampling policy are inside the signed body — re-judging
+is a new proof, never an overwrite. The sandbox depends on the kernel
+and on <code>bubblewrap</code> being present; absence fails closed but
+removes the ability to run evidence at all. The chain is per-run and
+local: it detects edits to a run, not deletion of an entire run, which
+is why deposit-level timestamping (Appendix A) and external publication
+matter.</p>
+<h2 id="verification-protocol">6. Verification protocol</h2>
+<p>A third party needs no software from the vendor to check the two
+artifact types.</p>
+<p><strong>A KOAN run directory.</strong> Verify the chain in one pass:
+sequence, linkage, recomputed hashes; report the first divergence. Then,
+for every <code>context.query</code> event, read the named blob and
+compare its BLAKE3 digest to <code>blob_hash</code>. Finally inspect the
+evidence record: the argv contains no shell and no <code>|</code>; the
+exit code is 0; <code>after.diff_hash</code> differs from
+<code>base.diff_hash</code>; <code>finished_at</code> is later than
+<code>last_edit_at</code>; the eval result names the same spec hash as
+the run; the impact report is fresh and below the threshold. Each
+condition maps to a field, and any failure maps to a named gap
+reason.</p>
+<p><strong>A Foundry proof.</strong> Recompute the canonical body
+without <code>proofHash</code> and <code>signature</code>; compare
+SHA-256 to <code>proofHash</code>; verify the Ed25519 signature over the
+same canonical bytes with the embedded key. If the spec is available,
+recompute the spec hash, every artifact hash and the probe hash. Check
+that the verdict is <code>pass</code>. No network call and no account
+are involved.</p>
+<p>Both procedures are deterministic and can be reimplemented from this
+document and the published source. That is the point of publishing the
+formats rather than only the tools.</p>
+<h2 id="relationship-to-prior-art">7. Relationship to prior art</h2>
+<p><strong>Hash chains and transparency.</strong> Hash-linked records
+and Merkle authentication paths are long established [1]; Certificate
+Transparency applies a public append-only log to certificates [2], and
+RFC 9162 supersedes its protocol. KOAN uses the simplest member of this
+family — a per-run chain with no log server — and does not claim novelty
+for it. The difference from a transparency log is deliberate: a local
+chain proves integrity of a record to its holder, not global consistency
+or inclusion to the world; external timestamping of the deposit supplies
+the missing “existed at time T” property.</p>
+<p><strong>Supply-chain provenance.</strong> in-toto binds a supply
+chain’s steps to signed link metadata [3]; SLSA defines provenance
+levels for build artifacts [4]; Sigstore makes signing and transparency
+accessible to open-source projects [5]; reproducible builds establish
+that a binary corresponds to its source [6]. Agent Foundry shares their
+stance — evidence binds to bytes — but targets a different object: an
+agent’s <em>behaviour specification</em> and the probe-measured
+behaviour of its compiled artifacts, rather than a build pipeline’s
+inputs and outputs. The proof bundle’s field set (spec hash, per-target
+artifact hashes, probe hash, judge identity and sampling policy) is the
+specific adaptation.</p>
+<p><strong>Canonicalisation and signatures.</strong> Sorted-key
+canonical JSON with a detached signature is a standard construction; RFC
+8785 defines a stricter scheme [7], and this implementation uses
+sorted-key serialisation rather than claiming JCS conformance. Ed25519
+[8] and BLAKE3 [9] are used as published primitives, not modified.</p>
+<p><strong>Agent evaluation.</strong> Agent benchmarks measure
+capability across tasks [11][12][13], and cost-aware evaluation argues
+for reporting cost alongside accuracy and for reproducible protocols
+[10]. LLM-as-judge is known to be usable but biased, and must be
+calibrated and its prompt and model fixed [14]. Foundry’s contribution
+is not a new benchmark but the binding of a probe set and a judge
+identity to the exact spec hash, and the refusal to promote without that
+binding. The judge-drift failure mode is treated as a first-class part
+of the evidence rather than an operational detail.</p>
+<p><strong>Prompt compilation and optimisation.</strong> DSPy compiles
+declarative pipelines and optimises prompts against metrics [15];
+TextGrad backpropagates textual feedback through compound systems [16].
+Both optimise. Foundry’s ablation procedure is diagnostic rather than
+optimising: it estimates which units of an existing specification are
+load-bearing for a fixed probe set, with an interval, and produces a
+removable-token report. Ablation itself is a standard experimental
+method; the disclosure is its application to agent-spec units with
+paired per-probe deltas, a cluster bootstrap over probes, a call-budget
+gate and a plan hash bound to the spec.</p>
+<p><strong>Sandboxing.</strong> <code>bubblewrap</code> [19] and
+Landlock [18] are existing kernel-level mechanisms. KOAN’s use of them
+is engineering, not novelty: the contribution is that evidence execution
+is wrapped by the same confinement as the agent, and that absence of the
+sandbox fails closed.</p>
+<p><strong>What is believed to be new here.</strong> No claim is made to
+hash chains, offline verification, digital signatures, sandboxing,
+eval-gated CI, LLM-as-judge, or ablation as such. The disclosed
+constructs are: (i) a completion gate in which the runtime executes a
+model-requested argv under confinement and derives the verdict from raw
+exit status, diff hash, changed-file set and edit-relative freshness;
+(ii) the conjunction of that evidence with an eval on the same spec hash
+and a fresh impact gate, where every missing input becomes a recorded
+gap; (iii) context blobs bound into the chain with revision and
+freshness; (iv) a proof bundle binding spec hash, per-target artifact
+hashes, probe hash, judge identity and sampling policy, and run hash
+under one signature, with proof-gated promotion; (v) ablation
+attribution over spec units with paired per-probe deltas, seeded
+cluster-bootstrap intervals, a token report and a budget gate; and (vi)
+the equivalence matrix that measures effective prompts per target and
+names structural losses.</p>
+<h2 id="limitations-and-open-problems">8. Limitations and open
+problems</h2>
+<ul>
+<li><strong>Semantics are not proven.</strong> A proof binds bytes and
+scores. It cannot show that the probe set measures what the operator
+cares about.</li>
+<li><strong>Judge dependence.</strong> Scores inherit the judge’s
+biases; the recorded judge identity makes drift detectable but not
+impossible.</li>
+<li><strong>Small samples.</strong> Intervals over a handful of probes
+are wide; the classification floor is a policy, not a statistical
+guarantee. Correlated probes are resampled at the probe level, which is
+the conservative choice available without a hierarchical model.</li>
+<li><strong>Sandbox dependence.</strong> Evidence execution requires
+<code>bubblewrap</code>; the implementation refuses to run unconfined,
+which is safe but reduces portability.</li>
+<li><strong>Local chains.</strong> Deleting a whole run is invisible to
+the chain; external timestamping and publication are required for
+existence proofs.</li>
+<li><strong>Key management.</strong> Ed25519 keys are generated locally;
+key custody, rotation and revocation are deployment concerns not solved
+here.</li>
+<li><strong>Deterministic replay.</strong> Verification proves
+integrity, not that re-execution would reproduce the run; model
+nondeterminism makes true replay a separate problem.</li>
+<li><strong>Standardisation.</strong> The trace and proof formats are
+versioned but not standardised; a conformance suite and an independent
+implementation do not yet exist.</li>
+</ul>
+<h2 id="conclusion">9. Conclusion</h2>
+<p>Two systems, one thesis. KOAN makes the runtime, not the model, the
+author of the evidence, and refuses to call unproven work finished.
+Agent Foundry makes an agent’s behaviour a claim about bytes,
+attributable to the lines that cause it, and portable as a proof that
+verifies offline. Neither the primitives nor the idea of evidence is
+new; what is disclosed here is a specific, implemented binding that
+turns “done” and “this agent behaves like that” into statements a
+stranger can check.</p>
+<h2 id="appendix-a.-reproducibility">Appendix A. Reproducibility</h2>
+<p>The disclosure bundle contains this document, a SHA-256 manifest,
+source archives produced by <code>git archive</code> from the commits
+below, and an OpenTimestamps proof over the bundle.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>item</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KOAN repository</td>
+<td><code>github.com/AyhemKahriDev/koan-source</code> (private at
+deposit time), AGPL-3.0-or-later</td>
+</tr>
+<tr>
+<td>KOAN commit</td>
+<td><code>b104f013df0c1073197626ac687917caaaf52907</code>
+(2026-12-01)</td>
+</tr>
+<tr>
+<td>KOAN test run</td>
+<td><code>cargo test</code>: 42 tests, 41 passed, 1 ignored, 0 failed
+(2026-12-01)</td>
+</tr>
+<tr>
+<td>Agent Foundry repository</td>
+<td><code>github.com/AyhemKahriDev/agent-foundry</code> (private at
+deposit time), Apache-2.0</td>
+</tr>
+<tr>
+<td>Agent Foundry commit</td>
+<td><code>7c7a57bc7f549de6929ddfd12e1903425d2e3ec6</code>
+(2026-11-30)</td>
+</tr>
+<tr>
+<td>Agent Foundry test run</td>
+<td><code>node --test</code>: 220 tests, 217 passed, 3 skipped, 0
+failed, 5.1 s (2026-12-01)</td>
+</tr>
+</tbody>
+</table>
+<p>Commands used to produce the evidence:</p>
+<pre><code>git -C koan archive --format=tar.gz HEAD &gt; koan-source-&lt;commit&gt;.tar.gz
+git -C agent-foundry archive --format=tar.gz HEAD &gt; agent-foundry-&lt;commit&gt;.tar.gz
+sha256sum paper.md paper.html paper.pdf *.tar.gz &gt; MANIFEST.sha256
+ots stamp bundle.tar.gz</code></pre>
+<p>The OpenTimestamps proof anchors the bundle hash in Bitcoin; the
+<code>.ots</code> file is upgraded once the attestation confirms. Until
+confirmation, the proof is pending; the hash in the manifest is the
+authoritative value.</p>
+<h2 id="appendix-b.-minimal-formats">Appendix B. Minimal formats</h2>
+<p>A trace event, in order of fields:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;seq&quot;</span><span class="fu">:</span><span class="dv">0</span><span class="fu">,</span><span class="dt">&quot;at&quot;</span><span class="fu">:</span><span class="st">&quot;2026-12-01T10:00:00Z&quot;</span><span class="fu">,</span><span class="dt">&quot;kind&quot;</span><span class="fu">:</span><span class="st">&quot;run.started&quot;</span><span class="fu">,</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;payload&quot;</span><span class="fu">:{</span><span class="dt">&quot;task&quot;</span><span class="fu">:</span><span class="st">&quot;...&quot;</span><span class="fu">},</span><span class="dt">&quot;prev&quot;</span><span class="fu">:</span><span class="st">&quot;0000...0000&quot;</span><span class="fu">,</span><span class="dt">&quot;hash&quot;</span><span class="fu">:</span><span class="st">&quot;&lt;blake3 hex&gt;&quot;</span><span class="fu">}</span></span></code></pre></div>
+<p>A proof skeleton:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;format&quot;</span><span class="fu">:</span><span class="st">&quot;foundry-proof&quot;</span><span class="fu">,</span><span class="dt">&quot;formatVersion&quot;</span><span class="fu">:</span><span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;agent&quot;</span><span class="fu">:{</span><span class="dt">&quot;name&quot;</span><span class="fu">:</span><span class="st">&quot;scout&quot;</span><span class="fu">,</span><span class="dt">&quot;title&quot;</span><span class="fu">:</span><span class="st">&quot;Scout&quot;</span><span class="fu">,</span><span class="dt">&quot;version&quot;</span><span class="fu">:</span><span class="st">&quot;0.3.0&quot;</span><span class="fu">},</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;specHash&quot;</span><span class="fu">:</span><span class="st">&quot;&lt;sha256 hex&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;artifacts&quot;</span><span class="fu">:{</span><span class="dt">&quot;hermes-preset&quot;</span><span class="fu">:</span><span class="st">&quot;&lt;sha256 hex&gt;&quot;</span><span class="fu">,</span><span class="dt">&quot;letta-af&quot;</span><span class="fu">:</span><span class="st">&quot;&lt;sha256 hex&gt;&quot;</span><span class="fu">},</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;probes&quot;</span><span class="fu">:{</span><span class="dt">&quot;hash&quot;</span><span class="fu">:</span><span class="st">&quot;&lt;sha256 hex&gt;&quot;</span><span class="fu">,</span><span class="dt">&quot;count&quot;</span><span class="fu">:</span><span class="dv">7</span><span class="fu">},</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;judge&quot;</span><span class="fu">:{</span><span class="dt">&quot;version&quot;</span><span class="fu">:</span><span class="st">&quot;...&quot;</span><span class="fu">,</span><span class="dt">&quot;promptHash&quot;</span><span class="fu">:</span><span class="st">&quot;&lt;sha256 hex&gt;&quot;</span><span class="fu">,</span><span class="dt">&quot;model&quot;</span><span class="fu">:</span><span class="st">&quot;...&quot;</span><span class="fu">,</span><span class="dt">&quot;temperature&quot;</span><span class="fu">:</span><span class="dv">0</span><span class="fu">,</span><span class="dt">&quot;sampling&quot;</span><span class="fu">:</span><span class="st">&quot;n=3&quot;</span><span class="fu">},</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;harness&quot;</span><span class="fu">:{</span><span class="dt">&quot;version&quot;</span><span class="fu">:</span><span class="st">&quot;0.4.0&quot;</span><span class="fu">,</span><span class="dt">&quot;commit&quot;</span><span class="fu">:</span><span class="st">&quot;...&quot;</span><span class="fu">},</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;run&quot;</span><span class="fu">:{</span><span class="dt">&quot;runId&quot;</span><span class="fu">:</span><span class="st">&quot;...&quot;</span><span class="fu">,</span><span class="dt">&quot;runHash&quot;</span><span class="fu">:</span><span class="st">&quot;&lt;sha256 hex&gt;&quot;</span><span class="fu">,</span><span class="dt">&quot;verdict&quot;</span><span class="fu">:</span><span class="st">&quot;pass&quot;</span><span class="fu">,</span><span class="dt">&quot;mode&quot;</span><span class="fu">:</span><span class="st">&quot;live&quot;</span><span class="fu">,</span> <span class="dt">&quot;...&quot;</span><span class="fu">:</span><span class="st">&quot;...&quot;</span><span class="fu">},</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;createdAt&quot;</span><span class="fu">:</span><span class="st">&quot;2026-12-01T10:00:00Z&quot;</span><span class="fu">,</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;proofHash&quot;</span><span class="fu">:</span><span class="st">&quot;&lt;sha256 hex&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a> <span class="dt">&quot;signature&quot;</span><span class="fu">:{</span><span class="dt">&quot;alg&quot;</span><span class="fu">:</span><span class="st">&quot;ed25519&quot;</span><span class="fu">,</span><span class="dt">&quot;publicKey&quot;</span><span class="fu">:</span><span class="st">&quot;&lt;spki der base64&gt;&quot;</span><span class="fu">,</span><span class="dt">&quot;value&quot;</span><span class="fu">:</span><span class="st">&quot;&lt;base64&gt;&quot;</span><span class="fu">}}</span></span></code></pre></div>
+<h2 id="appendix-c.-disclosure-statement">Appendix C. Disclosure
+statement</h2>
+<p>This document is a public technical disclosure dated 1 December 2026,
+published under CC BY 4.0 to establish prior art. It may be cited
+as:</p>
+<blockquote>
+<p>A. Kahri, “Proof-Carrying Agent Work: Evidence-Gated Execution and
+Spec-Bound Behaviour Proofs,” technical disclosure, v1.0, 1 December
+2026.</p>
+</blockquote>
+<p>The author asserts authorship of the text and of the described
+implementations. No patent is sought by this document, and no statement
+here should be read as legal advice. The canonical version is the
+deposited bundle; its hash and timestamp are recorded in
+<code>MANIFEST.sha256</code> and the accompanying <code>.ots</code>
+proof.</p>
+<h2 id="references">References</h2>
+<p>[1] R. C. Merkle. A digital signature based on a conventional
+encryption function. <em>CRYPTO ’87</em>, LNCS 293, 1987.
+doi:10.1007/3-540-48184-2_32.</p>
+<p>[2] B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC
+6962, IETF, June 2013. (Obsoleted by RFC 9162, 2021.)</p>
+<p>[3] S. Torres-Arias, H. Afzali, T. K. Kuppusamy, R. Curtmola, J.
+Cappos. in-toto: Providing farm-to-table guarantees for bits and bytes.
+<em>28th USENIX Security Symposium</em>, 2019.</p>
+<p>[4] Open Source Security Foundation. Supply-chain Levels for Software
+Artifacts (SLSA), v1.0. https://slsa.dev/spec/v1.0/, 2023.</p>
+<p>[5] Z. Newman, J. S. Meyers, S. Torres-Arias. Sigstore: Software
+signing for everybody. <em>ACM CCS 2022</em>.
+doi:10.1145/3548606.3560596.</p>
+<p>[6] C. Lamb, S. Zacchiroli. Reproducible builds: Increasing the
+integrity of software supply chains. <em>IEEE Software</em>, 2021.
+doi:10.1109/MS.2021.3073045. arXiv:2104.06020.</p>
+<p>[7] A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme
+(JCS). RFC 8785, IETF, June 2020.</p>
+<p>[8] D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang.
+High-speed high-security signatures. <em>Journal of Cryptographic
+Engineering</em> 2(2), 2012.</p>
+<p>[9] J. O’Connor, J.-P. Aumasson, S. Neves, Z. Wilcox-O’Hearn. BLAKE3:
+one function, fast everywhere. https://blake3.io, 2020.</p>
+<p>[10] S. Kapoor, B. Stroebl, Z. S. Siegel, N. Nadgir, A. Narayanan. AI
+agents that matter. arXiv:2407.01502, 2024.</p>
+<p>[11] X. Liu et al. AgentBench: Evaluating LLMs as agents.
+arXiv:2308.03688, 2023.</p>
+<p>[12] G. Mialon et al. GAIA: a benchmark for general AI assistants.
+arXiv:2311.12983, 2023.</p>
+<p>[13] C. E. Jimenez et al. SWE-bench: Can language models resolve
+real-world GitHub issues? arXiv:2310.06770, ICLR 2024.</p>
+<p>[14] L. Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot
+Arena. arXiv:2306.05685, 2023.</p>
+<p>[15] O. Khattab et al. DSPy: Compiling declarative language model
+calls into self-improving pipelines. arXiv:2310.03714, 2023.</p>
+<p>[16] M. Yuksekgonul et al. TextGrad: Automatic “differentiation” via
+text. arXiv:2406.07496, 2024.</p>
+<p>[17] B. Efron. Bootstrap methods: Another look at the jackknife.
+<em>The Annals of Statistics</em> 7(1):1–26, 1979.
+doi:10.1214/aos/1176344552.</p>
+<p>[18] Linux kernel documentation. Landlock: unprivileged access
+control. https://docs.kernel.org/userspace-api/landlock.html.</p>
+<p>[19] containers/bubblewrap.
+https://github.com/containers/bubblewrap.</p>
+<p>[20] Anthropic. claude-code issue #104504: “[MODEL] ‘Tests pass’
+reported from a stale or piped run (measured across 150 sessions)”.
+https://github.com/anthropics/claude-code/issues/104504, opened
+2026-10-23.</p>
+</body>
+</html>
