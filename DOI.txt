@@ -1,0 +1,7 @@
+DOI: 10.5281/zenodo.24721211
+Record: https://zenodo.org/records/24721211
+Title: Proof-Carrying Agent Work: Evidence-Gated Execution and Spec-Bound Behaviour Proofs
+Author: Ayhem Kahri
+Published: 2026-12-01
+Licence: CC BY 4.0
+Bundle SHA-256: cfac57a146a591f73d990d1c45236cef6ec54fbdb481dc4957fde11a9fe0774e
