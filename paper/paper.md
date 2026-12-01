@@ -1,8 +1,8 @@
 ---
 title: "Proof-Carrying Agent Work"
 subtitle: "Evidence-Gated Execution and Spec-Bound Behaviour Proofs — a technical disclosure of the KOAN runtime and the Agent Foundry compiler"
-author: "Ayhem Kahri"
-date: "1 December 2026 · version 1.2"
+author: "Ayhem Kahri (Independent researcher)"
+date: "1 December 2026 · version 1.3"
 lang: en-GB
 ---
 
@@ -313,9 +313,21 @@ A proof skeleton:
 
 This document is a public technical disclosure dated 1 December 2026, published under CC BY 4.0. It may be cited as:
 
-> A. Kahri, "Proof-Carrying Agent Work: Evidence-Gated Execution and Spec-Bound Behaviour Proofs," technical disclosure, v1.2, 1 December 2026.
+> A. Kahri, "Proof-Carrying Agent Work: Evidence-Gated Execution and Spec-Bound Behaviour Proofs," technical disclosure, v1.3, 1 December 2026.
 
 The author holds copyright in the text and in the described implementations. The canonical version is the deposited bundle; its hash and timestamp are recorded in `MANIFEST.sha256` and the accompanying `.ots` proof.
+
+## Declarations
+
+**Funding.** This work received no external funding.
+
+**Conflict of interest.** The author declares no competing financial or non-financial interests.
+
+**Author contributions.** Sole author: conceptualisation, system design and implementation, evaluation, analysis, and writing.
+
+**Data availability.** The paper, the exact source trees at the named commits, the SHA-256 manifest, the proof bundle and the OpenTimestamps proof are deposited at DOI 10.5281/zenodo.24721210 and mirrored at `github.com/AyhemKahriDev/proof-carrying-agent-work`. The Agent Foundry demo, its committed proof and the browser verifier are at `github.com/AyhemKahriDev/agent-foundry`.
+
+**AI assistance.** The author used an AI assistant for drafting and editing. The author reviewed every technical claim, ran the evaluations and takes full responsibility for the content.
 
 ## References
 
