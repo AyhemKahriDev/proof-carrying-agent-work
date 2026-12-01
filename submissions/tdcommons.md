@@ -2,7 +2,9 @@
 
 Technical Disclosure Commons (tdcommons.org) is the venue built for this exact purpose: free defensive publications, auto-dated on upload, indexed by Google Patents so examiners find them. Operated by bepress for Google. Free to publish and free to search.
 
-Status: **submitted 2026-12-01**, article id **15036**, status **under review** (My Account dashboard). Confirmation captured at `submissions/tdcommons-confirmation.{html,txt}`; the uploaded file's download link is `https://www.tdcommons.org/cgi/viewcontent.cgi?article=15036&context=dpubs_series`. Awaiting posting (typically within one business day); public URL still 404 until then.
+Status: **submitted 2026-12-01 with paper v1.0**, article id **15036**, status **under review** (My Account dashboard). Confirmation captured at `submissions/tdcommons-confirmation.{html,txt}`; the uploaded file's download link is `https://www.tdcommons.org/cgi/viewcontent.cgi?article=15036&context=dpubs_series`. Awaiting posting (typically within one business day); public URL still 404 until then.
+
+**Correction (v1.1).** Paper v1.1 adds the model-agnostic provider statement (OpenCode, DeepSeek, a Claude gateway, or a local server; keys local) — DOI `10.5281/zenodo.24722932`. TDCommons holds the v1.0 PDF. Ask `dc_support@elsevier.com` to replace the file for article 15036 with the v1.1 PDF, or add a note on the posted record once it appears.
 
 ## Fields
 
