@@ -28,7 +28,7 @@ The bundle contains the paper, `git archive` of both source repositories at the 
 
 - Public technical disclosure, version 1.3, 1 December 2026. © 2026 Ayhem Kahri.
 - Paper: CC BY 4.0. KOAN: AGPL-3.0-or-later. Agent Foundry: Apache-2.0.
-- DOI: 10.5281/zenodo.24721210 (concept; v1.2 = 24727381)
+- DOI: 10.5281/zenodo.24721210 (concept; v1.3 = 24728122)
 
 ## Cite
 
