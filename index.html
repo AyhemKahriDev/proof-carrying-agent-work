@@ -88,7 +88,7 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">Technical disclosure · defensive publication · v1.0</p>
+  <p class="kicker">Technical disclosure · defensive publication · v1.1</p>
   <h1>Proof-Carrying<br>Agent Work</h1>
   <p class="sub">Evidence-gated execution and spec-bound behaviour proofs — a technical disclosure of the KOAN runtime and the Agent Foundry compiler.</p>
   <div class="rule"></div>
@@ -108,6 +108,7 @@
     <div>
       <h2>KOAN</h2>
       <p>The model requests a command by argv. The runtime executes it without a shell or pipes inside a bubblewrap sandbox, records the literal command, raw exit status, repository diff hash, changed-file set and edit-relative freshness, and refuses completion unless the work is observable, an eval passes on the same agent-spec hash, the code-graph impact gate is fresh, and no approval is unresolved.</p>
+      <p>KOAN is local-first in its record, not in its model: any OpenAI-compatible provider — OpenCode, DeepSeek, a Claude gateway, or a local server — can drive it, with keys held on the machine. The provider is data, not architecture; the runtime, not the model, computes the evidence.</p>
       <p>Every step is a BLAKE3 hash chain; code-intelligence context is bound in as hashed blobs; verification is offline and names the first altered event.</p>
     </div>
     <div>

@@ -128,7 +128,7 @@
 Proofs — a technical disclosure of the KOAN runtime and the Agent
 Foundry compiler</p>
 <p class="author">Ayhem Kahri</p>
-<p class="date">1 December 2026 · version 1.0</p>
+<p class="date">1 December 2026 · version 1.1</p>
 </header>
 <div class="statusbox">
 <p><strong>Document status.</strong> Defensive publication. This
@@ -151,30 +151,33 @@ commits are listed in Appendix A.</p>
 true of its logs, its dashboard and a benchmark score from last month.
 We describe two systems that make agent work checkable by a third party
 who trusts neither the agent nor its vendor. <strong>KOAN</strong> is a
-local-first runtime in which the agent cannot report its own success:
-the model emits a <code>finish</code> request carrying a command, the
-runtime executes that command inside an OS-level sandbox, records the
-literal argv, the raw exit status, the repository diff hash and the
-changed-file set, and refuses completion unless the command is unpiped,
-the work is observable, the test run postdates the last edit, an eval
-suite passes on the same agent-spec hash, and a code-graph impact gate
-is fresh. Every step is appended to a BLAKE3 hash chain; context
-retrieved from a replaceable code-intelligence backend is stored as
-blobs whose hashes are bound into the chain; verification is offline and
-names the first altered event. <strong>Agent Foundry</strong> is a
-compiler and proof system for agent behaviour: it normalises an agent
-specification to one content hash, compiles it to several runtime
-targets while naming what each target cannot express, seals a proof
-bundle that binds spec hash, every artifact hash, the probe set, the
-judge identity and sampling policy, and the run summary under an Ed25519
-signature, and verifies that bundle offline. It adds <em>ablation
-attribution</em>: each spec unit is deleted in isolation, probes are
-re-run, and paired per-probe deltas are summarised with a seeded
-cluster-bootstrap interval, so a behaviour claim names the line that
-carries it. Neither hash chains, signatures, sandboxes, evaluation nor
-ablation are new. The disclosure is their specific binding into one
-verifiable unit, and the procedures that make “done” and “this agent
-behaves like that” checkable without trust.</p>
+local-first, model-agnostic runtime in which the agent cannot report its
+own success: any OpenAI-compatible provider — a hosted API such as
+OpenCode, DeepSeek or a Claude gateway, or a local server — can drive
+it, with keys held on the machine, and the model emits a
+<code>finish</code> request carrying a command, the runtime executes
+that command inside an OS-level sandbox, records the literal argv, the
+raw exit status, the repository diff hash and the changed-file set, and
+refuses completion unless the command is unpiped, the work is
+observable, the test run postdates the last edit, an eval suite passes
+on the same agent-spec hash, and a code-graph impact gate is fresh.
+Every step is appended to a BLAKE3 hash chain; context retrieved from a
+replaceable code-intelligence backend is stored as blobs whose hashes
+are bound into the chain; verification is offline and names the first
+altered event. <strong>Agent Foundry</strong> is a compiler and proof
+system for agent behaviour: it normalises an agent specification to one
+content hash, compiles it to several runtime targets while naming what
+each target cannot express, seals a proof bundle that binds spec hash,
+every artifact hash, the probe set, the judge identity and sampling
+policy, and the run summary under an Ed25519 signature, and verifies
+that bundle offline. It adds <em>ablation attribution</em>: each spec
+unit is deleted in isolation, probes are re-run, and paired per-probe
+deltas are summarised with a seeded cluster-bootstrap interval, so a
+behaviour claim names the line that carries it. Neither hash chains,
+signatures, sandboxes, evaluation nor ablation are new. The disclosure
+is their specific binding into one verifiable unit, and the procedures
+that make “done” and “this agent behaves like that” checkable without
+trust.</p>
 <h2 id="introduction">1. Introduction</h2>
 <p>Agents now attempt real work: they edit repositories, run tests, call
 tools and report back. The remaining bottleneck is not capability but
@@ -271,8 +274,14 @@ execution</h2>
 objects are: an append-only trace, an evidence runner, a sandbox
 wrapper, an approval store, an eval gate, a code-intelligence
 abstraction (<code>Brain</code>) with provenance recording, and an
-impact gate. The runtime is local-first: runs, keys, traces and data
-stay on the machine, and no account or telemetry is required.</p>
+impact gate. The runtime is local-first in its record, not in its model:
+runs, keys, traces and data stay on the machine, and no account or
+telemetry is required, while the agent may be driven by any
+OpenAI-compatible provider — a hosted API (OpenCode, DeepSeek, a Claude
+gateway) or a local server — selected by base URL and key from the
+environment. The provider is data, not architecture: swapping it changes
+no event kind, no gate and no verification step, because the runtime,
+not the model, computes the evidence.</p>
 <h3 id="trace-format">3.1 Trace format</h3>
 <p>A run directory contains <code>trace.jsonl</code>, one JSON object
 per line, and a <code>context/</code> directory for blobs. An event has
