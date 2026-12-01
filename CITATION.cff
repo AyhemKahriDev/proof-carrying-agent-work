@@ -7,6 +7,8 @@ authors:
     given-names: Ayhem
 version: "1.0"
 date-released: 2026-12-01
+doi: 10.5281/zenodo.24721211
+url: "https://zenodo.org/records/24721211"
 license: CC-BY-4.0
 keywords:
   - AI agents
