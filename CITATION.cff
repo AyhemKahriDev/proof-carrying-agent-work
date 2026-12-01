@@ -18,7 +18,6 @@ keywords:
   - Ed25519
   - evaluation
   - ablation
-  - defensive publication
 abstract: >-
   A technical disclosure of two implemented systems for checkable AI-agent work: the KOAN
   runtime, in which the model cannot report its own success and completion is gated on

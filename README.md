@@ -1,9 +1,9 @@
 # Proof-Carrying Agent Work
 
-**A technical disclosure of evidence-gated agent execution and spec-bound behaviour proofs — published as prior art.**
+**A technical disclosure of evidence-gated agent execution and spec-bound behaviour proofs — published as a public, dated record.**
 
 - **Paper (PDF):** [paper/paper.pdf](paper/paper.pdf) · [HTML](paper/paper.html) · [Markdown source](paper/paper.md)
-- **Deposit bundle:** `bundle.tar.gz` is attached to [release v1.0](../../releases/tag/v1.0); its OpenTimestamps proof is in `bundle.tar.gz.ots`
+- **Deposit bundle:** `bundle.tar.gz` is attached to [release v1.2](../../releases/tag/v1.2); its OpenTimestamps proof is in `bundle.tar.gz.ots`
 - **Manifest:** `MANIFEST.sha256` covers every file in the bundle; `BUNDLE.sha256` has the bundle's own SHA-256
 
 ## What this is
@@ -26,9 +26,9 @@ The bundle contains the paper, `git archive` of both source repositories at the 
 
 ## Status
 
-- Defensive publication, version 1.0, 1 December 2026.
+- Public technical disclosure, version 1.2, 1 December 2026. © 2026 Ayhem Kahri.
 - Paper: CC BY 4.0. KOAN: AGPL-3.0-or-later. Agent Foundry: Apache-2.0.
-- DOI: pending Zenodo deposit (this line will be updated with the DOI).
+- DOI: 10.5281/zenodo.24721210 (concept; v1.2 = 24727381)
 
 ## Cite
 
