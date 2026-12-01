@@ -2,7 +2,7 @@
 
 Technical Disclosure Commons (tdcommons.org) is the venue built for this exact purpose: free defensive publications, auto-dated on upload, indexed by Google Patents so examiners find them. Operated by bepress for Google. Free to publish and free to search.
 
-Status: **account confirmed 2026-12-01** (bepress email to `Ayhem.Kahri.Official@proton.me`); the submission form has not been completed yet — public site search returns zero. Fill it from the fields below and upload `paper/paper.pdf`.
+Status: **submitted 2026-12-01**, article id **15036**, status **under review** (My Account dashboard). Confirmation captured at `submissions/tdcommons-confirmation.{html,txt}`; the uploaded file's download link is `https://www.tdcommons.org/cgi/viewcontent.cgi?article=15036&context=dpubs_series`. Awaiting posting (typically within one business day); public URL still 404 until then.
 
 ## Fields
 
